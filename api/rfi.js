@@ -41,14 +41,14 @@ module.exports = async function handler(req, res) {
     first_name: str(b.first_name, MAX.name),
     last_name: str(b.last_name, MAX.name),
     email: str(b.email, MAX.email).toLowerCase(),
-    whatsapp: str(b.whatsapp, MAX.phone),
-    phone: str(b.phone, MAX.phone) || str(b.whatsapp, MAX.phone),
+    phone: str(b.phone, MAX.phone),
+    whatsapp: str(b.whatsapp, MAX.phone) || str(b.phone, MAX.phone), // WhatsApp optional: defaults to phone
     programme: str(b.programme, MAX.text),
     country: str(b.country, MAX.text),
   };
 
   const missing = Object.entries(lead).filter(([, v]) => !v).map(([k]) => k);
-  if (missing.length || !EMAIL_RE.test(lead.email) || !PHONE_RE.test(lead.whatsapp) || b.consent !== true) {
+  if (missing.length || !EMAIL_RE.test(lead.email) || !PHONE_RE.test(lead.phone) || !PHONE_RE.test(lead.whatsapp) || b.consent !== true) {
     return res.status(400).json({ ok: false, error: "Invalid form data", missing });
   }
 
