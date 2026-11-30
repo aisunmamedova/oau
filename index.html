@@ -893,5 +893,9 @@ dialog::backdrop{background:rgba(20,23,40,.6)}
   c.addEventListener('click',function(e){var b=e.target.closest('[data-cookie]');if(!b)return;try{localStorage.setItem('oau-cookie',b.dataset.cookie);}catch(err){}c.hidden=true;});
 })();
 </script>
+<script>
+/* Download prospectus buttons open the prospectus page */
+document.addEventListener("click",function(e){var t=e.target.closest('[data-open="prospectus"]');if(t){e.preventDefault();e.stopImmediatePropagation();location.href="/download-prospectus/";}},true);
+</script>
 </body>
 </html>
