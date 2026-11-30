@@ -398,14 +398,50 @@ dialog::backdrop{background:rgba(20,23,40,.6)}
 .booking-ph{border:1px dashed var(--stone);background:repeating-linear-gradient(135deg,var(--white) 0 12px,var(--stone-soft) 12px 24px);min-height:160px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}
 </style>
 <style>
-/* Download prospectus page */
-.rfi-page{padding-top:48px}
-.rfi-page .section-head{max-width:760px}
-.rfi-page .section-head h1{margin:8px 0 12px}
-.rfi-form,.rfi-success{max-width:760px}
+/* ===== Download prospectus page ===== */
+.rfi-main{background:var(--ivory,#F7F4ED)}
+.rfi-hero{background:var(--violet,#28145C);color:#fff;padding:72px 0 140px;text-align:center}
+.rfi-hero-inner{max-width:720px;margin:0 auto}
+.rfi-eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#EDBA5E)}
+.rfi-hero h1{font-family:var(--f-display);font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.1;margin:12px 0 14px;color:#fff}
+.rfi-hero p{font-size:1.1rem;line-height:1.6;color:rgba(255,255,255,.82);margin:0 auto;max-width:560px}
+.rfi-body{padding:0 0 88px}
+.rfi-card{position:relative;max-width:760px;margin:-96px auto 0;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(40,20,92,.16),0 2px 8px rgba(40,20,92,.06);padding:40px}
+@media (max-width:640px){.rfi-hero{padding:48px 0 120px}.rfi-card{padding:24px 18px;border-radius:12px}}
+.rfi-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.rfi-form .full{grid-column:1/-1}
+@media (max-width:640px){.rfi-form{grid-template-columns:1fr}}
+.rfi-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rfi-field label{font-weight:600;font-size:.92rem;color:var(--ink,#141728)}
+.rfi-field .req{color:var(--red,#AE152D)}
+.rfi-field .opt{font-weight:400;color:var(--muted,#4E5068)}
+.rfi-field input,.rfi-field select{font:inherit;font-size:1rem;width:100%;padding:12px 14px;border:1.5px solid var(--stone,#D8D3C8);border-radius:10px;background:#fff;color:var(--ink,#141728);transition:border-color .15s,box-shadow .15s}
+.rfi-field input:focus,.rfi-field select:focus{outline:none;border-color:var(--violet,#28145C);box-shadow:0 0 0 3px rgba(40,20,92,.14)}
+.rfi-hint{font-size:.8rem;color:var(--muted,#4E5068)}
+.rfi-msg{display:none;font-size:.8rem;color:var(--red,#AE152D)}
+.rfi-field.invalid input,.rfi-field.invalid select{border-color:var(--red,#AE152D)}
+.rfi-field.invalid .rfi-msg{display:block}
+.rfi-field.invalid .rfi-hint{display:none}
+.rfi-check{display:flex;gap:12px;align-items:flex-start;font-size:.92rem;color:var(--ink,#141728);cursor:pointer}
+.rfi-check input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--violet,#28145C)}
+.rfi-error{margin:0;padding:10px 14px;border-radius:8px;background:#fbeaec;color:var(--red,#AE152D);font-weight:500;font-size:.92rem}
+.rfi-submit{width:100%;justify-content:center;padding:16px 24px;font-size:1.05rem;border-radius:10px}
+.rfi-note{margin:0;text-align:center;font-size:.82rem;color:var(--muted,#4E5068)}
 .rfi-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.rfi-form .field.invalid input,.rfi-form .field.invalid select{border-color:#b42318}
-.rfi-success:focus{outline:none}
+/* thank-you */
+.rfi-thanks{text-align:center;padding:8px 0}
+.rfi-thanks:focus{outline:none}
+.rfi-tick{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--citrus,#DFFF60);color:var(--violet,#28145C)}
+.rfi-thanks h2{font-family:var(--f-display);font-size:clamp(1.7rem,4vw,2.3rem);color:var(--violet,#28145C);margin:0 0 8px}
+.rfi-thanks-lead{font-size:1.1rem;color:var(--ink,#141728);margin:0 0 26px}
+.rfi-pdf-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:min(100%,360px);padding:18px 32px;font-size:1.12rem;border-radius:12px}
+.rfi-small{font-size:.86rem;color:var(--muted,#4E5068);margin:12px 0 0}
+.rfi-next{margin-top:32px;padding-top:28px;border-top:1px solid var(--stone-soft,#ECE8DF)}
+.rfi-next-title{font-weight:600;color:var(--ink,#141728);margin:0 0 14px}
+.rfi-next-actions{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;align-items:center}
+.rfi-apply{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:10px;background:var(--violet,#28145C);color:#fff;font-weight:600;text-decoration:none;border:2px solid var(--violet,#28145C);transition:background .15s,color .15s}
+.rfi-apply:hover{background:#fff;color:var(--violet,#28145C)}
+.rfi-call{font:inherit;font-weight:600;background:none;border:0;padding:6px 2px;color:var(--violet,#28145C);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -421,7 +457,7 @@ dialog::backdrop{background:rgba(20,23,40,.6)}
 <!-- ===== Header ===== -->
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="OAU eCampus home"><img src="/logo-oau-ecampus-light.png" alt="Obafemi Awolowo University eCampus" width="343" height="40"></a>
+    <a class="brand" href="/" aria-label="OAU eCampus home"><img src="/logo-oau-ecampus-h.png" alt="Obafemi Awolowo University eCampus" width="343" height="40"></a>
     <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
@@ -455,34 +491,48 @@ dialog::backdrop{background:rgba(20,23,40,.6)}
   </div>
 </header>
 
-<main id="top">
-<section class="section rfi-page">
+<main id="top" class="rfi-main">
+<section class="rfi-hero">
+  <div class="wrap rfi-hero-inner">
+    <span class="rfi-eyebrow">OAU eCampus prospectus</span>
+    <h1>Download your prospectus</h1>
+    <p>Programme details, modules, fees and entry requirements, all in one place. It takes less than a minute.</p>
+  </div>
+</section>
+<section class="rfi-body">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Prospectus</span>
-      <h1>Download your prospectus</h1>
-      <p>Programme details, modules, fees and entry requirements. Fill in the form and we'll follow up by email and WhatsApp.</p>
-    </div>
-    <form class="form rfi-form" id="rfi-form" novalidate>
-      <div class="field"><label for="rfi-first">First name</label><input id="rfi-first" name="first_name" type="text" required autocomplete="given-name" maxlength="60"></div>
-      <div class="field"><label for="rfi-last">Last name</label><input id="rfi-last" name="last_name" type="text" required autocomplete="family-name" maxlength="60"></div>
-      <div class="field"><label for="rfi-email">Email</label><input id="rfi-email" name="email" type="email" required autocomplete="email" maxlength="120"></div>
-      <div class="field"><label for="rfi-whatsapp">WhatsApp number</label><input id="rfi-whatsapp" name="whatsapp" type="tel" required placeholder="+234 801 234 5678" autocomplete="tel" inputmode="tel"></div>
-      <div class="field"><label for="rfi-phone">Phone number (optional)</label><input id="rfi-phone" name="phone" type="tel" placeholder="Same as WhatsApp" inputmode="tel"></div>
-      <div class="field"><label for="rfi-country">Country of residence</label><select id="rfi-country" name="country" required><option value="">Select</option><option>Nigeria</option><option>Ghana</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>Other</option></select></div>
-      <div class="field full"><label for="rfi-programme">Programme of interest</label><select id="rfi-programme" name="programme" required><option value="">Select</option><optgroup label="Bachelor's Degrees"><option>Any Bachelor's programme</option><option>BBA – Management</option><option>BBA – Agribusiness</option><option>BBA – Artificial Intelligence in Business</option><option>BBA – Digital Business</option><option>BBA – Entrepreneurship</option><option>BBA – Finance</option><option>BBA – Fintech</option><option>BBA – Hospitality and Tourism Management</option><option>BBA – Human Resource Management</option><option>BBA – Logistics and Supply Chain Management</option><option>BBA – Marketing</option><option>BBA – Organisational Leadership</option><option>BBA – Project Management</option><option>BBA – Quality Management</option><option>BBA – Strategic Management</option><option>BBA – Technology Management</option><option>B.Ed. Adult Education and Lifelong Learning</option><option>B.Ed. Educational Management</option><option>B.Sc. Accounting</option><option>B.Sc. Computer Science</option><option>B.A. Economics</option><option>B.Sc. Information Technology</option><option>B.A. International Relations</option><option>B.Sc. Public Health</option><option>B.Sc. Statistics</option><option>LL.B (Law)</option><option>B.Sc. Cybersecurity</option><option>B.Sc. Data Management and Analytics</option><option>B.Sc. Data Protection and Cyber Law</option><option>B.Sc. Psychology</option><option>B.Sc. Sociology</option></optgroup><optgroup label="MBA Programmes"><option>Any MBAs programme</option><option>MBA in Artificial Intelligence</option><option>MBA in Digital Business</option><option>MBA in Entrepreneurship</option><option>MBA in Finance</option><option>MBA in Fintech and Innovation</option><option>MBA in Human Resources Management</option><option>MBA in Management</option><option>MBA in Management Strategy</option><option>MBA in Marketing</option><option>MBA in Organizational Leadership</option><option>MBA in Project Management</option><option>MBA in Quality Management</option><option>MBA in Technology Management</option><option>MBA in Data-Driven Decision Making</option><option>MBA in Education Management</option><option>MBA in General Management</option><option>MBA in Public Sector Management</option></optgroup><optgroup label="Master's Degrees"><option>Any Master's programme</option><option>Master of Education in Curriculum and Instruction</option><option>Master of Education in Educational Leadership</option><option>Master of Education in Educational Psychology</option><option>Master of Education in Instructional Technology</option><option>Master of Science in Artificial Intelligence</option><option>Master of Arts in Science in Artificial Intelligence and Data Science</option><option>Master of Science in Cybersecurity</option><option>Master of Science in Data Analytics</option><option>Master of Science in Data Management and Governance</option><option>Master of Science in Software Development</option><option>Master of Science in Technology Management</option><option>Master of Science in Management</option><option>Master of Science in Accounting and Finance</option><option>Master of Science in Project Management</option><option>Master of Logistics and Supply Chain Management</option><option>Master in Grant Administration</option><option>Master of Arts in Business Administration in Artificial Intelligence</option><option>Master of Laws</option><option>Master of Laws in Energy Law (LL.M)</option><option>Master of Laws (LL.M) in Energy Law and Policy</option><option>Master of Science in Data Protection and Privacy Law</option><option>Master of Arts in Economics</option><option>Master of Science in Economic Policy</option><option>Master of Science in Psychology</option><option>Master of Science in Sociology and Social Policy</option><option>Master of Arts in Peace and Conflict Studies (Human Security and Development)</option><option>Master of Science in Energy Policy and Sustainability</option><option>Master of Science in Climate Change and Sustainability</option><option>Master of Arts in Construction Management</option><option>Master of Science in Agriculture Management</option><option>Master of Science in Development and Extension Studies</option><option>Master of Hospitality Management</option></optgroup><optgroup label="Doctorates: DBA &amp; PhD"><option>Any DBA &amp; PhD programme</option><option>DBA in AI and Data Analytics Specialization</option><option>DBA in Entrepreneurship</option><option>DBA in Finance</option><option>DBA in Financial Analysis and Management</option><option>DBA in Human Resource Management</option><option>DBA in Management</option><option>DBA in Management Strategy</option><option>DBA in Marketing</option><option>DBA in Organizational Leadership</option><option>PhD in Agriculture Management</option><option>PhD in AI and Digital Transformation</option><option>PhD in Artificial Intelligence</option><option>PhD in Business Management</option><option>PhD in Development and Extension Studies</option><option>PhD in Educational Leadership and Management</option><option>PhD in Human Resource Management</option><option>PhD in Management</option><option>PhD in Project Management</option></optgroup><optgroup label="Certificates"><option>Any Certificates programme</option><option>Certificate in Applied Artificial Intelligence – Education</option><option>Certificate in Applied Artificial Intelligence – Entrepreneurship &amp; Innovation</option><option>Certificate in Applied Artificial Intelligence – Finance</option><option>Certificate in Applied Artificial Intelligence – HR</option><option>Certificate in Applied Artificial Intelligence – Marketing</option><option>Certificate in Artificial Intelligence for Managers</option><option>Certificate in Blockchain Fundamentals</option><option>Certificate in Blockchain &amp; Cryptocurrency</option><option>Certificate in Cloud Computing</option><option>Certificate in Cybersecurity Fundamentals</option><option>Certificate in Cybersecurity Law and Data Protection</option><option>Certificate in Data Analytics for Business</option><option>Certificate in Data Science &amp; Analytics</option><option>Certificate in Digital Business Strategy</option><option>Certificate in Digital Marketing</option><option>Certificate in Digital Transformation Strategy</option><option>Certificate in Fintech and Financial Innovation</option><option>Certificate in Product Management</option><option>Certificate in Tech Entrepreneurship</option><option>Certificate in Strategic Data Management</option><option>Certificate in Disruptive Leadership</option><option>Certificate in Energy Law &amp; Policy in Africa</option><option>Certificate in Innovation and Design Thinking</option><option>Certificate in Neuroeconomics</option><option>Certificate in Strategic Project Management</option><option>Certificate in Thesis Seminar &amp; Academic Writing</option><option>Executive Certificate in Negotiation and Conflict Resolution</option><option>Certificate in Applied Sociology for Development</option><option>Certificate in Educational Leadership</option><option>Certificate in Innovation and Sustainable Energy</option><option>Certificate in Organisational Psychology</option></optgroup><option>Not sure yet</option></select></div>
-      <div class="rfi-hp" aria-hidden="true"><label for="rfi-company">Company</label><input id="rfi-company" name="company" tabindex="-1" autocomplete="off"></div>
-      <label class="check full" for="rfi-consent"><input type="checkbox" id="rfi-consent" name="consent" required> I agree to be contacted about OAU eCampus by email, phone and WhatsApp.</label>
-      <p class="form-note full">We'll only use your details to contact you about OAU eCampus.</p>
-      <p class="form-error full" id="rfi-error" hidden></p>
-      <div class="full"><button class="btn btn-primary" type="submit" id="rfi-submit">Send me the prospectus</button></div>
-    </form>
-    <div class="success rfi-success" id="rfi-success" hidden tabindex="-1">
-      <h3>Thank you, <span id="rfi-t-name"></span>. Your prospectus is on its way.</h3>
-      <p id="rfi-t-msg">Check your email and WhatsApp in the next few minutes.</p>
-      <p id="rfi-pdf-wrap" hidden><a class="btn btn-primary" id="rfi-pdf" href="#" download target="_blank" rel="noopener">Download PDF</a></p>
-      <p>Ready to go further? Start your application, or talk to an advisor first.</p>
-      <div class="cta-row"><a class="btn btn-secondary" href="/#apply">Apply now</a> <button class="btn btn-secondary" type="button" data-open="call">Schedule a call</button></div>
+    <div class="rfi-card" id="rfi-card">
+      <form class="rfi-form" id="rfi-form" novalidate>
+        <div class="rfi-field"><label for="rfi-first">First name <span class="req">*</span></label><input id="rfi-first" name="first_name" type="text" required autocomplete="given-name" maxlength="60"><span class="rfi-msg">Enter your first name.</span></div>
+        <div class="rfi-field"><label for="rfi-last">Last name <span class="req">*</span></label><input id="rfi-last" name="last_name" type="text" required autocomplete="family-name" maxlength="60"><span class="rfi-msg">Enter your last name.</span></div>
+        <div class="rfi-field full"><label for="rfi-email">Email <span class="req">*</span></label><input id="rfi-email" name="email" type="email" required autocomplete="email" maxlength="120"><span class="rfi-msg">Enter a valid email address.</span></div>
+        <div class="rfi-field"><label for="rfi-phone">Phone number <span class="req">*</span></label><input id="rfi-phone" name="phone" type="tel" required placeholder="+234 801 234 5678" autocomplete="tel" inputmode="tel"><span class="rfi-hint">Include your country code.</span><span class="rfi-msg">Enter your phone number with country code, e.g. +234…</span></div>
+        <div class="rfi-field"><label for="rfi-whatsapp">WhatsApp number <span class="opt">(optional)</span></label><input id="rfi-whatsapp" name="whatsapp" type="tel" placeholder="Same as phone" inputmode="tel"><span class="rfi-hint">Leave blank if it's the same as your phone.</span><span class="rfi-msg">Enter a valid WhatsApp number with country code.</span></div>
+        <div class="rfi-field"><label for="rfi-country">Country of residence <span class="req">*</span></label><select id="rfi-country" name="country" required><option value="">Select</option><option>Nigeria</option><option>Ghana</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>Other</option></select><span class="rfi-msg">Choose your country.</span></div>
+        <div class="rfi-field"><label for="rfi-programme">Programme of interest <span class="req">*</span></label><select id="rfi-programme" name="programme" required><option value="">Select</option><optgroup label="Bachelor's Degrees"><option>Any Bachelor's programme</option><option>BBA – Management</option><option>BBA – Agribusiness</option><option>BBA – Artificial Intelligence in Business</option><option>BBA – Digital Business</option><option>BBA – Entrepreneurship</option><option>BBA – Finance</option><option>BBA – Fintech</option><option>BBA – Hospitality and Tourism Management</option><option>BBA – Human Resource Management</option><option>BBA – Logistics and Supply Chain Management</option><option>BBA – Marketing</option><option>BBA – Organisational Leadership</option><option>BBA – Project Management</option><option>BBA – Quality Management</option><option>BBA – Strategic Management</option><option>BBA – Technology Management</option><option>B.Ed. Adult Education and Lifelong Learning</option><option>B.Ed. Educational Management</option><option>B.Sc. Accounting</option><option>B.Sc. Computer Science</option><option>B.A. Economics</option><option>B.Sc. Information Technology</option><option>B.A. International Relations</option><option>B.Sc. Public Health</option><option>B.Sc. Statistics</option><option>LL.B (Law)</option><option>B.Sc. Cybersecurity</option><option>B.Sc. Data Management and Analytics</option><option>B.Sc. Data Protection and Cyber Law</option><option>B.Sc. Psychology</option><option>B.Sc. Sociology</option></optgroup><optgroup label="MBA Programmes"><option>Any MBAs programme</option><option>MBA in Artificial Intelligence</option><option>MBA in Digital Business</option><option>MBA in Entrepreneurship</option><option>MBA in Finance</option><option>MBA in Fintech and Innovation</option><option>MBA in Human Resources Management</option><option>MBA in Management</option><option>MBA in Management Strategy</option><option>MBA in Marketing</option><option>MBA in Organizational Leadership</option><option>MBA in Project Management</option><option>MBA in Quality Management</option><option>MBA in Technology Management</option><option>MBA in Data-Driven Decision Making</option><option>MBA in Education Management</option><option>MBA in General Management</option><option>MBA in Public Sector Management</option></optgroup><optgroup label="Master's Degrees"><option>Any Master's programme</option><option>Master of Education in Curriculum and Instruction</option><option>Master of Education in Educational Leadership</option><option>Master of Education in Educational Psychology</option><option>Master of Education in Instructional Technology</option><option>Master of Science in Artificial Intelligence</option><option>Master of Arts in Science in Artificial Intelligence and Data Science</option><option>Master of Science in Cybersecurity</option><option>Master of Science in Data Analytics</option><option>Master of Science in Data Management and Governance</option><option>Master of Science in Software Development</option><option>Master of Science in Technology Management</option><option>Master of Science in Management</option><option>Master of Science in Accounting and Finance</option><option>Master of Science in Project Management</option><option>Master of Logistics and Supply Chain Management</option><option>Master in Grant Administration</option><option>Master of Arts in Business Administration in Artificial Intelligence</option><option>Master of Laws</option><option>Master of Laws in Energy Law (LL.M)</option><option>Master of Laws (LL.M) in Energy Law and Policy</option><option>Master of Science in Data Protection and Privacy Law</option><option>Master of Arts in Economics</option><option>Master of Science in Economic Policy</option><option>Master of Science in Psychology</option><option>Master of Science in Sociology and Social Policy</option><option>Master of Arts in Peace and Conflict Studies (Human Security and Development)</option><option>Master of Science in Energy Policy and Sustainability</option><option>Master of Science in Climate Change and Sustainability</option><option>Master of Arts in Construction Management</option><option>Master of Science in Agriculture Management</option><option>Master of Science in Development and Extension Studies</option><option>Master of Hospitality Management</option></optgroup><optgroup label="Doctorates: DBA &amp; PhD"><option>Any DBA &amp; PhD programme</option><option>DBA in AI and Data Analytics Specialization</option><option>DBA in Entrepreneurship</option><option>DBA in Finance</option><option>DBA in Financial Analysis and Management</option><option>DBA in Human Resource Management</option><option>DBA in Management</option><option>DBA in Management Strategy</option><option>DBA in Marketing</option><option>DBA in Organizational Leadership</option><option>PhD in Agriculture Management</option><option>PhD in AI and Digital Transformation</option><option>PhD in Artificial Intelligence</option><option>PhD in Business Management</option><option>PhD in Development and Extension Studies</option><option>PhD in Educational Leadership and Management</option><option>PhD in Human Resource Management</option><option>PhD in Management</option><option>PhD in Project Management</option></optgroup><optgroup label="Certificates"><option>Any Certificates programme</option><option>Certificate in Applied Artificial Intelligence – Education</option><option>Certificate in Applied Artificial Intelligence – Entrepreneurship &amp; Innovation</option><option>Certificate in Applied Artificial Intelligence – Finance</option><option>Certificate in Applied Artificial Intelligence – HR</option><option>Certificate in Applied Artificial Intelligence – Marketing</option><option>Certificate in Artificial Intelligence for Managers</option><option>Certificate in Blockchain Fundamentals</option><option>Certificate in Blockchain &amp; Cryptocurrency</option><option>Certificate in Cloud Computing</option><option>Certificate in Cybersecurity Fundamentals</option><option>Certificate in Cybersecurity Law and Data Protection</option><option>Certificate in Data Analytics for Business</option><option>Certificate in Data Science &amp; Analytics</option><option>Certificate in Digital Business Strategy</option><option>Certificate in Digital Marketing</option><option>Certificate in Digital Transformation Strategy</option><option>Certificate in Fintech and Financial Innovation</option><option>Certificate in Product Management</option><option>Certificate in Tech Entrepreneurship</option><option>Certificate in Strategic Data Management</option><option>Certificate in Disruptive Leadership</option><option>Certificate in Energy Law &amp; Policy in Africa</option><option>Certificate in Innovation and Design Thinking</option><option>Certificate in Neuroeconomics</option><option>Certificate in Strategic Project Management</option><option>Certificate in Thesis Seminar &amp; Academic Writing</option><option>Executive Certificate in Negotiation and Conflict Resolution</option><option>Certificate in Applied Sociology for Development</option><option>Certificate in Educational Leadership</option><option>Certificate in Innovation and Sustainable Energy</option><option>Certificate in Organisational Psychology</option></optgroup><option>Not sure yet</option></select><span class="rfi-msg">Choose a programme.</span></div>
+        <div class="rfi-hp" aria-hidden="true"><label for="rfi-company">Company</label><input id="rfi-company" name="company" tabindex="-1" autocomplete="off"></div>
+        <label class="rfi-check full" for="rfi-consent"><input type="checkbox" id="rfi-consent" name="consent" required><span>I agree to be contacted about OAU eCampus by email, phone and WhatsApp.</span></label>
+        <p class="rfi-error full" id="rfi-error" role="alert" hidden></p>
+        <div class="full"><button class="btn btn-primary rfi-submit" type="submit" id="rfi-submit">Get my prospectus</button></div>
+        <p class="rfi-note full">We'll only use your details to contact you about OAU eCampus.</p>
+      </form>
+
+      <div class="rfi-thanks" id="rfi-success" hidden tabindex="-1">
+        <div class="rfi-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Thank you, <span id="rfi-t-name"></span>!</h2>
+        <p class="rfi-thanks-lead">Your <b id="rfi-t-prog"></b> prospectus is ready.</p>
+        <a class="btn btn-primary rfi-pdf-btn" id="rfi-pdf" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+          See the prospectus</a>
+        <p class="rfi-small">We've also sent it to your email and WhatsApp.</p>
+        <div class="rfi-next">
+          <p class="rfi-next-title">Ready for the next step?</p>
+          <div class="rfi-next-actions">
+            <a class="rfi-apply" href="/#apply">Apply now <span aria-hidden="true">→</span></a>
+            <button class="rfi-call" type="button" data-open="call">Schedule a call with an advisor</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -756,10 +806,12 @@ dialog::backdrop{background:rgba(20,23,40,.6)}
 <script>
 /* Download prospectus page: sends the form to /api/rfi (Vercel function -> Align360 Custom Form) */
 (function(){
-  /* Programme name -> prospectus PDF, e.g. {"MBA in Digital Business":"/prospectus/mba-digital-business.pdf"}.
-     DEFAULT_PDF is used for programmes not listed. Leave both empty to hide the download button. */
-  var DEFAULT_PDF = "";
-  var PDFS = {};
+  /* PROSPECTUS LINKS: programme name -> PDF / Google Cloud link, e.g.
+     "MBA in Digital Business": "https://storage.googleapis.com/.../mba-digital-business.pdf"
+     DEFAULT_PDF is used for any programme not listed (replace "#" with the general prospectus link). */
+  var DEFAULT_PDF = "#";
+  var PDFS = {
+  };
   var $=function(id){return document.getElementById(id)};
   var form=$("rfi-form"); if(!form) return;
   var qs=new URLSearchParams(location.search);
@@ -768,13 +820,12 @@ dialog::backdrop{background:rgba(20,23,40,.6)}
     try{ if(qs.get(k)) sessionStorage.setItem(k,qs.get(k)); utm[k]=qs.get(k)||sessionStorage.getItem(k)||""; }catch(e){ utm[k]=qs.get(k)||""; }
   });
   /* "Download prospectus" buttons on this page jump to the form */
-  document.addEventListener("click",function(e){var t=e.target.closest('[data-open="prospectus"]'); if(t){e.preventDefault();e.stopImmediatePropagation(); form.scrollIntoView({behavior:"smooth",block:"center"}); $("rfi-first").focus();}},true);
+  document.addEventListener("click",function(e){var t=e.target.closest('[data-open="prospectus"]'); if(t){e.preventDefault();e.stopImmediatePropagation(); $("rfi-card").scrollIntoView({behavior:"smooth",block:"start"}); if(!form.hidden) $("rfi-first").focus();}},true);
   var PHONE=/^\+?[0-9][0-9\s\-()]{6,18}[0-9]$/;
-  function mark(id,ok){$(id).closest(".field").classList.toggle("invalid",!ok);return ok;}
+  function mark(id,ok){$(id).closest(".rfi-field").classList.toggle("invalid",!ok);return ok;}
   function val(id){return $(id).value.trim();}
   function selOk(id){var s=$(id);return s.value!=="" && s.selectedIndex>0;}
-  form.addEventListener("input",function(e){var f=e.target.closest(".field");if(f)f.classList.remove("invalid");});
-  form.addEventListener("change",function(e){var f=e.target.closest(".field");if(f)f.classList.remove("invalid");});
+  ["input","change"].forEach(function(ev){form.addEventListener(ev,function(e){var f=e.target.closest(".rfi-field");if(f)f.classList.remove("invalid");});});
   var clean=function(s){return s.trim().replace(/[\s\-()]/g,"");};
   form.addEventListener("submit",function(e){
     e.preventDefault();
@@ -782,16 +833,16 @@ dialog::backdrop{background:rgba(20,23,40,.6)}
     ok=mark("rfi-first",val("rfi-first")!=="")&&ok;
     ok=mark("rfi-last",val("rfi-last")!=="")&&ok;
     ok=mark("rfi-email",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("rfi-email")))&&ok;
-    ok=mark("rfi-whatsapp",PHONE.test(val("rfi-whatsapp")))&&ok;
-    ok=mark("rfi-phone",val("rfi-phone")===""||PHONE.test(val("rfi-phone")))&&ok;
+    ok=mark("rfi-phone",PHONE.test(val("rfi-phone")))&&ok;
+    ok=mark("rfi-whatsapp",val("rfi-whatsapp")===""||PHONE.test(val("rfi-whatsapp")))&&ok;
     ok=mark("rfi-country",selOk("rfi-country"))&&ok;
     ok=mark("rfi-programme",selOk("rfi-programme"))&&ok;
-    if(!ok){err.textContent="Please check the highlighted fields. Include your country code in phone numbers.";err.hidden=false;return;}
+    if(!ok){err.textContent="Please check the highlighted fields.";err.hidden=false;return;}
     if(!$("rfi-consent").checked){err.textContent="Please tick the box to agree to be contacted.";err.hidden=false;return;}
-    var wa=clean($("rfi-whatsapp").value);
+    var phone=clean($("rfi-phone").value);
     var p=Object.assign({
       first_name:val("rfi-first"), last_name:val("rfi-last"), email:val("rfi-email").toLowerCase(),
-      whatsapp:wa, phone:val("rfi-phone")?clean($("rfi-phone").value):wa,
+      phone:phone, whatsapp:val("rfi-whatsapp")?clean($("rfi-whatsapp").value):phone,
       programme:$("rfi-programme").value, country:$("rfi-country").value,
       consent:true, company:$("rfi-company").value,
       submission_id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2),
@@ -800,13 +851,15 @@ dialog::backdrop{background:rgba(20,23,40,.6)}
     btn.disabled=true; btn.textContent="Sending…";
     fetch("/api/rfi",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)})
       .then(function(r){if(!r.ok)throw new Error(r.status);done(p);})
-      .catch(function(){err.textContent="Sorry, something went wrong. Please try again in a moment.";err.hidden=false;btn.disabled=false;btn.textContent="Send me the prospectus";});
+      .catch(function(){err.textContent="Sorry, something went wrong. Please try again in a moment.";err.hidden=false;btn.disabled=false;btn.textContent="Get my prospectus";});
   });
   function done(p){
-    var pdf=PDFS[p.programme]||DEFAULT_PDF;
+    var generic=/^Any /i.test(p.programme);
+    $("rfi-pdf").href=PDFS[p.programme]||DEFAULT_PDF;
     $("rfi-t-name").textContent=p.first_name;
-    if(pdf){$("rfi-pdf").href=pdf;$("rfi-pdf-wrap").hidden=false;$("rfi-t-msg").textContent="Download it below. We'll also be in touch by email and WhatsApp.";}
-    form.hidden=true; $("rfi-success").hidden=false; $("rfi-success").focus();
+    $("rfi-t-prog").textContent=generic?"OAU eCampus":p.programme;
+    form.hidden=true; $("rfi-success").hidden=false;
+    $("rfi-card").scrollIntoView({behavior:"smooth",block:"start"}); $("rfi-success").focus({preventScroll:true});
     window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:"rfi_submit",programme:p.programme,country:p.country});
   }
 })();
