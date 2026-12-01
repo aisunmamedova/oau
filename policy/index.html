@@ -427,6 +427,13 @@ dialog::backdrop{background:rgba(20,23,40,.6)}
 @media (max-width:960px){.pol-grid{grid-template-columns:1fr}.pol-toc{display:none}}
 @media (max-width:640px){.pol-hero{padding:48px 0 96px}.pol-card{padding:26px 20px;border-radius:12px}}
 </style>
+<style>
+/* Header logo: keep its proportions (never squish) */
+.site-header .brand{flex:0 0 auto;display:flex;align-items:center}
+.site-header .brand img{height:40px;width:auto;max-width:none;object-fit:contain}
+@media (max-width:1180px){.site-header .brand img{height:34px}}
+@media (max-width:640px){.site-header .brand img{height:28px}}
+</style>
 </head>
 <body>
 
